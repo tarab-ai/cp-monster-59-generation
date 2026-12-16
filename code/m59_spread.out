@@ -1,0 +1,10 @@
+permutation character of M on M/(59:29): degree |M|/1711 = 472248641025431254170929225576686590885888000000000, value 84 on 29A, value 1 on 59A and 59B, 0 elsewhere
+decomposition into irreducibles: 194 distinct constituents, all multiplicities non-negative integers, trivial character once, degrees sum to |M|/1711: True
+largest multiplicity 151270296628319733515625 (character of degree 258823477531055064045234375); number of irreducibles missing from pi: 0
+sigma(M, 59A) = max_{x != 1} pi(x)/pi(1) = 84*1711/|M| = 143724/|M| = 1/5622007631255133978225347923531983224832000000000
+uniform spread u(M) >= |M|/143724 - 1 = 5622007631255133978225347923531983224831999999999  (about 5.622e+48)
+Breuer-Guralnick-Kantor 2008 (with M(M,s) = {L2(59)}): sigma = 1/3385007637938037777290625, i.e. u(M) >= 3385007637938037777290624 (about 3.385e+24)
+Fairbairn 2009, 'Lemma 5: 2B is a support class': s(M) <= |2B| - 1 = 5791748068511982636944259374 (about 5.792e+27)
+corrected lower bound exceeds Fairbairn's upper bound: True ; ratio 9.707e+20
+generating graph: an element of order 59 is adjacent to every element outside its normaliser: degree |M| - 1711 = 808017424794512875886459904961710757005754367999998289
+classes x with P(x, s) > 0: 29A (84*1711/|M|), 59A and 59B (1711/|M|); every other nontrivial x generates M with EVERY element of order 59

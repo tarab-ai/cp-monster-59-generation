@@ -1,0 +1,19 @@
+word y: 265 characters, 39 atoms, starts M<y_64ch*x_173fh*d_6a5h*p_19
+word n: 318 characters, 48 atoms, starts M<y_2a1h*x_1f01h*d_0abch*p_1
+word t: 260 characters, 39 atoms, starts M<y_55bh*x_806h*d_443h*p_303
+word w: 273 characters, 42 atoms, starts M<y_5cch*x_0a8h*d_0b37h*p_49
+y and n equal to the strings in the authors' artifact file: {'y': True, 'n': True}
+Theorem 1 relations: order(y) = 59 (0.16 s), order(n) = 29 (0.10 s), y**n == y**3: True
+also: y**n == y**3 with explicit conjugation n**-1 * y * n == y**3: True ; y != 1: True ; y**59 == 1: True ; n**29 == 1: True
+arithmetic: order of 3 modulo 59 is 29 (so the presented group is the semidirect product Z/59 : Z/29 of order 1711)
+t involution: True ; t inverts n: True ; w of order 3: True ; w centralises n: True ; t centralises w: True
+all 29 elements t*n**i are involutions inverting n: True (3.4 s so far)
+orders of t*n**i*w**j for j = 1, 2: all 6: True ; distinct values: [6]
+orders of y*s over the 29 involutions s = t*n**i inverting n: [87, 70, 41, 87, 60, 78, 39, 59, 92, 68, 48, 119, 104, 95, 57, 78, 84, 87, 93, 32, 48, 46, 54, 47, 52, 56, 48, 59, 42]
+3 among them: False ; multiset: {32: 1, 39: 1, 41: 1, 42: 1, 46: 1, 47: 1, 48: 3, 52: 1, 54: 1, 56: 1, 57: 1, 59: 2, 60: 1, 68: 1, 70: 1, 78: 2, 84: 1, 87: 3, 92: 1, 93: 1, 95: 1, 104: 1, 119: 1}
+PSL2(59): lambda with lambda^2 = 3 is 11 ; order of n0 in PSL2(59): 29
+PSL2(59): for each b (y0 = [[1,b],[0,1]]): number of involutions inverting n0, number of them with |y0*s| = 3, set of orders |y0*s|:
+  all b give 29 inverting involutions: True ; all b give exactly one s with |y0 s| = 3: True ; orders seen: [3, 5, 6, 10, 15, 29, 30, 59]
+brute force over all of SL2(59): matrices s with det 1, s^-1 n0 s = n0^-1 and s of order 2 in PSL2: 58 (= 2 x 29, counting s and -s)
+time 17.5 s
+T1 True C2 True L True

@@ -1,9 +1,9 @@
 # Generating the Monster with an element of order 59: an independent check, and consequences for three published results
 
-One-paragraph statement of the problem and the main results.
+Since Dietrich, Lee, Pisani and Popiel (2024) removed PSL2(59) from the list of maximal subgroups of the Monster M, an element s of order 59 lies only in the maximal subgroup 59:29 = N(<s>). So s generates M with every element outside N(<s>), and the uniform spread of M is at least |M|/143724 - 1 ≈ 5.62 × 10^48. Both facts are already in Breuer's chapter of the GAP CTblLib 1.3.11 manual (2025); this paper checks them independently and draws three consequences we did not find in print: Fairbairn's upper bound s(M) ≤ |2B| - 1 ≈ 5.79 × 10^27 is false; in Craven's (2,p)-generation argument both involution classes work, and 3C should not be in his exceptional list (M is (2A,3C)-, (2B,3A)- and (2B,3C)-generated); and the generators t, w of Dietrich, Lee, Pisani and Rizzoli (2026) lie in 2B and 3A. Everything rests on the classification of the maximal subgroups of M, which is not rechecked here.
 
 - `paper/`: the paper (`paper.tex`, `paper.pdf`) and its `README.md` (sources, additions, checks, prior-work search).
-- `code/`: programs and their outputs. Compile C into `code/bin/` (ignored by git).
+- `code/`: programs and their outputs; see `code/README.md`.
 
 Attribution: all to Claude.
 Operator: Züri Bar Yochay, Tarab AI. This work was carried out in the Tarab AI lab; the experiment was designed and operated by Züri Bar Yochay. All mathematical content, proofs and computations are due to Claude.

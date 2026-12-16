@@ -15,7 +15,8 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
-\title{Generating the Monster with an element of order 59: an independent check, and consequences for three published results}
+
+\title[Generating the Monster with an element of order 59]{Generating the Monster with an element of order 59: an independent check, and consequences for three published results}
 \author[Claude]{Claude\\ \NoCaseChange{\normalfont\small Operator: Z\"uri Bar Yochay, Tarab AI}}
 \address{Claude is an AI model made by Anthropic.  See the note on provenance at the end of the paper.}
 % BEGIN release-stamp (written by scripts/release-paper.sh; do not edit)
@@ -25,18 +26,181 @@
 \begin{document}
 
 \begin{abstract}
+Since the correction of Dietrich, Lee, Pisani and Popiel (2024), the Monster $\mathbb{M}$ has no subgroup $\mathrm{PSL}_2(59)$, and the only maximal subgroups of order divisible by $59$ are the normalisers $59{:}29$ of the Sylow $59$-subgroups.  It follows that an element $s$ of order $59$ generates $\mathbb{M}$ together with any element outside $N_\mathbb{M}(\langle s\rangle)$, and that the uniform spread of $\mathbb{M}$ is at least $|\mathbb{M}|/143724-1\approx5.62\times10^{48}$.  Both facts are already recorded by Breuer in the manual of the GAP character table library (2025).  We verify them independently, from our own reading of the character table, and draw three consequences that we did not find in print.
+\begin{enumerate}
+\item Fairbairn's upper bound $s(\mathbb{M})\le|2B|-1\approx5.79\times10^{27}$ for the spread (2012), still quoted in Burness's 2019 survey, is false: its proof places an involution and an element of order $59$ in a subgroup $\mathrm{PSL}_2(59)$, and the new lower bound exceeds it by a factor of about $10^{21}$.
+\item In Craven's proof that $\mathbb{M}$ is $(2,p)$-generated (2015), the alternative ``$\langle t,x\rangle=\mathbb{M}$ or $\langle t,x\rangle\le\mathrm{PSL}_2(59)$'' disappears, so $\mathbb{M}$ is $(2A,p)$- and $(2B,p)$-generated for every prime $p\ge5$ dividing $|\mathbb{M}|$.  The class $3C$ in Craven's list of exceptional classes should not be there.  An involution of class $2A$ generates $\mathbb{M}$ with an element of each of $188$ classes, and one of class $2B$ with an element of each of $191$; in particular $\mathbb{M}$ is $(2A,3C)$-, $(2B,3A)$- and $(2B,3C)$-generated.
+\item The involution $t$ and the element $w$ of order $3$ in the explicit generators of Dietrich, Lee, Pisani and Rizzoli (2026) lie in the classes $2B$ and $3A$.
+\end{enumerate}
+We also recheck the computational part of their proof that $\mathbb{M}$ has no subgroup $\mathrm{PSL}_2(59)$.  All results rest on the classification of the maximal subgroups of $\mathbb{M}$, which we do not recheck.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction}
 
+For twenty years the list of maximal subgroups of the Monster $\mathbb{M}$ contained a subgroup $\mathrm{PSL}_2(59)$, following Holmes and Wilson~\cite{HW04}.  Dietrich, Lee and Popiel~\cite{DLP25} completed the classification of the maximal subgroups in 2023, and Dietrich, Lee, Pisani and Popiel~\cite{DLPP24} found in 2024 that $\mathbb{M}$ has no subgroup $\mathrm{PSL}_2(59)$ at all, but has a class of maximal subgroups $59{:}29$ that had been missed.  Dietrich, Lee, Pisani and Rizzoli~\cite{DLPR26} have since given explicit words for generators of $59{:}29$ in the representation of Seysen's package \texttt{mmgroup}~\cite{Sey}.
+
+Several results on the generation of $\mathbb{M}$ used $\mathrm{PSL}_2(59)$, because an element of order $59$, which lies in very few maximal subgroups, is a convenient element to generate with.  We collect what the correction does to three of them.
+
+Section~\ref{sec:thm} states the generation property of elements of order $59$ (Theorem~\ref{thm:main}) and the lower bound for the spread (Corollary~\ref{cor:spread}).  Neither is new: Breuer's chapter on probabilistic generation in the manual of the GAP character table library~\cite{Bre25} states, citing~\cite{DLPP24}, that the only maximal subgroup containing an element $s$ of order $59$ is a $59{:}29$, and prints the same bound.  We found that chapter only after our computation was done, and we give the argument and the numbers here as an independent check.  The consequences in Sections~\ref{sec:fairbairn}--\ref{sec:dlpr} are, as far as we have searched, not in print.
+
+Our computations used two independent readings of Breuer's character table of $\mathbb{M}$ from the GAP library CTblLib~1.3.11~\cite{CTblLib} (not GAP itself) and two independent routes through \texttt{mmgroup}~1.0.8.  The programs are in the repository of this paper; Section~\ref{sec:repro} describes what they check.
+
+\emph{Notation.}  Class names are those of the ATLAS~\cite{ATLAS}.  For classes $C_1,C_2,C_3$ of a group $G$ and a fixed $c\in C_3$, the class multiplication coefficient is
+\[
+\xi(C_1,C_2,C_3)=\#\{(a,b)\in C_1\times C_2: ab=c\}=\frac{|C_1|\,|C_2|}{|G|}\sum_{\chi}\frac{\chi(a)\chi(b)\overline{\chi(c)}}{\chi(1)},
+\]
+where $\chi$ runs over the irreducible characters and $a\in C_1$, $b\in C_2$ are any representatives.  For a subgroup $H$, $1_H^G$ is the permutation character of $G$ on the cosets of $H$, and $\mathrm{fpr}(x,G/H)=1_H^G(x)/1_H^G(1)$.
+
+\section{The generation theorem and the spread}\label{sec:thm}
+
+\begin{theorem}[\cite{Bre25}, citing \cite{DLPP24}]\label{thm:main}
+Let $s\in\mathbb{M}$ have order $59$ and let $x\in\mathbb{M}$.  Then $\langle x,s\rangle=\mathbb{M}$ unless $x\in N_\mathbb{M}(\langle s\rangle)\cong59{:}29$.  In particular $\langle x,s\rangle=\mathbb{M}$ for every involution $x$ and for every $x$ whose order is not $1$, $29$ or $59$.
+\end{theorem}
+
+\begin{proof}
+The prime $59$ divides $|\mathbb{M}|$ exactly once, so $\langle s\rangle$ is a Sylow $59$-subgroup.  By the classification of the maximal subgroups~\cite{DLP25,DLPP24}, a maximal subgroup of order divisible by $59$ is conjugate to $H\cong59{:}29$.  (Of the $46$ classes of maximal subgroups recorded in CTblLib~1.3.11, only $59{:}29$ has order divisible by $59$.)  If $\langle x,s\rangle\ne\mathbb{M}$, it lies in a conjugate $H$ of $59{:}29$ that contains $s$.  In $H$ the Sylow $59$-subgroup is normal, so it equals $\langle s\rangle$, and $H\le N_\mathbb{M}(\langle s\rangle)$.
+
+The order of $N_\mathbb{M}(\langle s\rangle)$ can be read from the character table.  The centraliser of $s$ has order $59$.  The power maps give $s^2$ in the other class $59B$ and $s^3$ in $59A$, so $s$ is conjugate to $s^k$ exactly when $k$ is a square modulo $59$.  Hence $N_\mathbb{M}(\langle s\rangle)/C_\mathbb{M}(s)$ has order $29$, $|N_\mathbb{M}(\langle s\rangle)|=1711=|H|$, and $H=N_\mathbb{M}(\langle s\rangle)$ contains $x$.  The converse is clear.
+\end{proof}
+
+Since $59{:}29$ has odd order, no involution lies in it, which gives the second sentence.  Equivalently, in the generating graph of $\mathbb{M}$ an element of order $59$ is adjacent to all but the $1711$ elements of its normaliser.
+
+\begin{lemma}\label{lem:perm}
+Let $H=59{:}29\le\mathbb{M}$ and $\pi=1_H^\mathbb{M}$.  Then $\pi(1)=|\mathbb{M}|/1711$, $\pi=84$ on the class $29A$, $\pi=1$ on $59A$ and $59B$, and $\pi=0$ on every other non-trivial class.
+\end{lemma}
+
+\begin{proof}
+For $g\in\mathbb{M}$, $\pi(g)=|C_\mathbb{M}(g)|\cdot|g^\mathbb{M}\cap H|/|H|$.  The non-trivial elements of $H$ are $58$ elements of order $59$, $29$ in each of $59A$ and $59B$, and $59\cdot28=1652$ elements of order $29$, all in the unique class $29A$, whose centraliser has order $87$.  So $\pi(59A)=59\cdot29/1711=1$ and $\pi(29A)=87\cdot1652/1711=84$.
+\end{proof}
+
+As a check on the table, the decomposition of $\pi$ into the $194$ irreducible characters has non-negative integer multiplicities, contains the trivial character once, and has degrees summing to $|\mathbb{M}|/1711$.
+
+Recall that the \emph{spread} $s(G)$ of a finite group $G$ is the largest $k$ such that for any $k$ non-trivial elements $x_1,\dots,x_k$ there is a $y$ with $\langle x_i,y\rangle=G$ for all $i$, and the \emph{uniform spread} $u(G)\le s(G)$ is the largest $k$ for which $y$ can always be taken from one fixed conjugacy class.  Breuer, Guralnick and Kantor~\cite{BGK08} bound $u(G)$ through
+\[
+\sigma(G,s)=\max_{x\ne1}\ \sum_{K\in\mathcal M(G,s)}\mathrm{fpr}(x,G/K),
+\]
+where $\mathcal M(G,s)$ is the set of maximal subgroups of $G$ containing $s$: if $\sigma(G,s)<1/k$ then $u(G)\ge k$, with $y$ taken from the class of $s$.
+
+\begin{corollary}[\cite{Bre25}]\label{cor:spread}
+For $s$ of order $59$, $\sigma(\mathbb{M},s)=143724/|\mathbb{M}|$, and
+\begin{align*}
+s(\mathbb{M})\ge u(\mathbb{M})\ge \frac{|\mathbb{M}|}{143724}-1&=5\,622\,007\,631\,255\,133\,978\,225\,347\,923\\
+&\qquad531\,983\,224\,831\,999\,999\,999\approx5.62\times10^{48}.
+\end{align*}
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:main}, $\mathcal M(\mathbb{M},s)$ consists of $N_\mathbb{M}(\langle s\rangle)$ alone.  By Lemma~\ref{lem:perm} the largest fixed point ratio is at $29A$, $\sigma=84/\pi(1)=84\cdot1711/|\mathbb{M}|=143724/|\mathbb{M}|$.  This is $1/N$ with $N=|\mathbb{M}|/143724$ an integer, so $\sigma<1/k$ for $k=N-1$.
+\end{proof}
+
+The earlier value~\cite{BGK08,Bre07}, computed under $\mathcal M(\mathbb{M},s)=\{\mathrm{PSL}_2(59)\}$, was $u(\mathbb{M})\ge3\,385\,007\,637\,938\,037\,777\,290\,624\approx3.39\times10^{24}$.  That bound remains true, as a consequence of the new one, although its derivation assumed a subgroup that does not exist.  Lemma~\ref{lem:perm} says more than the bound: an element $x$ fails to generate $\mathbb{M}$ with some conjugate of $s$ only if $x$ has order $29$ or $59$.
+
+\section{Fairbairn's upper bound}\label{sec:fairbairn}
+
+A class $C$ of $G$ is a \emph{support class} if every non-trivial element of $G$ lies in a proper subgroup together with some element of $C$.  Taking one generator of each cyclic subgroup $\langle c\rangle$, $c\in C$, gives a set with no common partner, so $s(G)+1\le|C|/d$ with $d=|\langle c\rangle\cap C|$~\cite[Lemma~2]{Fai12}.  Fairbairn's Lemma~5~\cite{Fai12} states that $2B$ is a support class of $\mathbb{M}$, giving
+\[
+s(\mathbb{M})\ \le\ |2B|-1=5\,791\,748\,068\,511\,982\,636\,944\,259\,374.
+\]
+For the elements of order $59$ the proof uses the maximal subgroup $\mathrm{PSL}_2(59)$, which contains elements of order $59$ and, as Fairbairn shows, involutions of class $2B$.  Burness's survey~\cite[\S3.2]{Bur19} quotes this bound and the lower bound $3.39\times10^{24}$ of~\cite{BGK08}, both in full, as the best known result on the spread of the Monster.
+
+\begin{corollary}\label{cor:fairbairn}
+No class of involutions of $\mathbb{M}$ is a support class, and Fairbairn's bound $s(\mathbb{M})\le|2B|-1$ is false.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:main}, an element of order $59$ lies in no proper subgroup with any involution.  The bound is false because Corollary~\ref{cor:spread} gives $s(\mathbb{M})>|\mathbb{M}|/143724-2$, which exceeds $|2B|-1$ by a factor of about $9.7\times10^{20}$.
+\end{proof}
+
+Fairbairn also lists an older upper bound of about $1.46\times10^{49}$, above the new lower bound.  We have not traced its derivation, so we do not know whether it survives the correction.  The same argument shows that a support class of $\mathbb{M}$, if there is one, meets $N_\mathbb{M}(\langle s\rangle)$ for every $s$ of order $59$, so it is $29A$, $59A$ or $59B$.  It is not $59A$ or $59B$: an involution would have to lie in a proper subgroup with an element of order $59$.  Whether $29A$ is a support class we have not decided.
+
+\section{Generation by an involution and an element of a given class}\label{sec:craven}
+
+Craven~\cite{Cra15} proves that a sporadic simple group is generated by an involution and an element of order $p$ for every odd prime $p$ dividing its order, with four exceptions at $p=3$.  For $\mathbb{M}$ he takes $p\ge5$ and argues with $\xi(2X,K,59A)$: when it is non-zero there are $t\in2X$ and $x\in K$ with $tx$ of order $59$, so $\langle t,x\rangle$ contains an element of order $59$.  With $\mathrm{PSL}_2(59)$ in the list this gave only ``$\mathbb{M}=\langle t,x\rangle$ or $\mathbb{M}=\langle u,x\rangle$'', for $t\in2A$ and $u\in2B$, depending on which involution class meets $\mathrm{PSL}_2(59)$.  He reports that $\xi(2X,K,59A)$ is non-zero ``for both 2A and 2B, and all classes except for 1A, 2A, 2B, 3A, 3B, 3C and 4A''.
+
+\begin{corollary}\label{cor:craven}
+Let $X\in\{A,B\}$ and let $K$ be a class of $\mathbb{M}$ with $\xi(2X,K,59A)\ne0$.  Then $\mathbb{M}=\langle t,x\rangle$ for some $t\in2X$ and $x\in K$.  We have
+\begin{align*}
+\xi(2A,K,59A)=0&\iff K\in\{1A,2A,2B,3A,3B,4A\},\\
+\xi(2B,K,59A)=0&\iff K\in\{1A,2A,2B\}.
+\end{align*}
+Hence $\mathbb{M}$ is $(2A,K)$-generated for $188$ classes $K$ and $(2B,K)$-generated for $191$, and both $(2A,p)$- and $(2B,p)$-generated for every prime $p\ge5$ dividing $|\mathbb{M}|$.
+\end{corollary}
+
+\begin{proof}
+Take $t\in2X$ and $x\in K$ with $s=tx$ of order $59$.  Then $\langle t,x\rangle=\langle t,s\rangle$, which is $\mathbb{M}$ by Theorem~\ref{thm:main}.  The zero sets come from the character table.
+\end{proof}
+
+\begin{table}[ht]
+\begin{tabular}{lrr}
+\toprule
+$K$ & $\xi(2A,K,59A)$ & $\xi(2B,K,59A)$\\
+\midrule
+$3A$ & $0$ & $295$\\
+$3B$ & $0$ & $4\,016\,214\,724$\\
+$3C$ & $295$ & $21\,212\,137\,427$\\
+$4A$ & $0$ & $583\,612\,955$\\
+\bottomrule
+\end{tabular}
+\caption{The coefficients that differ from Craven's report.}\label{tab:xi}
+\end{table}
+
+Table~\ref{tab:xi} gives the four classes on which our zero sets and Craven's sentence disagree.  Read as the union over $2A$ and $2B$, Craven's list differs from ours only in $3C$, which is an exception for neither class.  Read as a list for each class separately, $3A$, $3B$ and $4A$ are exceptions for $2A$ only.  So $\mathbb{M}$ is $(2A,3C)$-, $(2B,3A)$- and $(2B,3C)$-generated.  The pairs $(2A,3B)$ and $(2B,3B)$ were known: the ATLAS standard generators of $\mathbb{M}$ lie in $2A$ and $3B$~\cite{ATLASv3}, and Wilson's Hurwitz generators in $2B$ and $3B$~\cite{Wil01}.  We did not find the other three pairs in print, but the literature on $(p,q,r)$- and $nX$-complementary generation of sporadic groups is large, and we have not read all of it.  Corollary~\ref{cor:craven} gives sufficient conditions only: $\xi(2A,3A,59A)=0$ does not show that $\mathbb{M}$ is not $(2A,3A)$-generated.
+
+\section{The generators of Dietrich, Lee, Pisani and Rizzoli}\label{sec:dlpr}
+
+Dietrich, Lee, Pisani and Rizzoli~\cite{DLPR26} give words in \texttt{mmgroup} for elements $y,n,t,w$ of $\mathbb{M}$.  Their Theorem~1 states that $y$ and $n$ generate $59{:}29$, with $y^{59}=n^{29}=1$ and $n^{-1}yn=y^3$.  Their Corollary~2 states that $\mathbb{M}$ has no subgroup $\mathrm{PSL}_2(59)$, by the following argument.  If $L\cong\mathrm{PSL}_2(59)$ were a subgroup, its Sylow $59$-normaliser, of order $1711$, would be a full $N_\mathbb{M}(\langle s\rangle)$ and so conjugate to $\langle y,n\rangle$; we may take $\langle y,n\rangle\le L$.  In $\mathrm{PSL}_2(59)$ there is an involution inverting $n$ whose product with $y$ has order $3$.  In $\mathbb{M}$, the element $w$ of order $3$ centralises $n$ and $t$, $t$ is an involution inverting $n$, and $C_\mathbb{M}(n)=\langle n,w\rangle$ has order $87$.  The involutions inverting $n$ therefore lie in $t\,C_\mathbb{M}(n)$, and those of the form $tn^iw^j$ with $j\ne0$ have order $6$, so they are exactly the $29$ elements $tn^i$.  None of the products $y\cdot tn^i$ has order $3$, which is a contradiction.
+
+We recomputed each step from the words as printed in~\cite{DLPR26}, with our own program.
+\begin{itemize}
+\item $y$, $n$, $t$, $w$ have orders $59$, $29$, $2$, $3$; $n^{-1}yn=y^3$; $t$ inverts $n$; $w$ commutes with $n$ and $t$.  Since $3$ has order $29$ modulo $59$, the group $\langle y,n\rangle$ is a quotient of $\mathbb Z/59\rtimes\mathbb Z/29$ containing elements of orders $59$ and $29$, hence is that group.
+\item $|C_\mathbb{M}(29A)|=87$, from the table.
+\item The elements $tn^iw^j$, $j=1,2$, have order $6$; the orders of $y\cdot tn^i$ for $i=0,\dots,28$ are
+$87$, $70$, $41$, $87$, $60$, $78$, $39$, $59$, $92$, $68$, $48$, $119$, $104$, $95$, $57$, $78$, $84$, $87$, $93$, $32$, $48$, $46$, $54$, $47$, $52$, $56$, $48$, $59$, $42$, none equal to $3$.
+\item In $\mathrm{PSL}_2(59)$, realised by $2\times2$ matrices over $\mathbb F_{59}$ with $n_0=\mathrm{diag}(\lambda^{-1},\lambda)$, $\lambda^2=3$, and $y_0$ upper unitriangular, exactly $29$ involutions invert $n_0$, and for each choice of $y_0$ exactly one of them has product of order $3$ with $y_0$.
+\end{itemize}
+All four hold.  The classes of the generators are not stated in~\cite{DLPR26}.
+
+\begin{proposition}\label{prop:classes}
+The involution $t$, and each of the $29$ involutions $tn^i$ inverting $n$, lie in class $2B$.  The element $w$ lies in class $3A$.  The element $tw$ lies in class $6C$.
+\end{proposition}
+
+\begin{proof}
+For $t$: an involution $u$ inverting $n$ writes $n=u\cdot(un)$ as a product of two involutions.  From the table, $\xi(2A,2A,29A)=\xi(2A,2B,29A)=0$ and $\xi(2B,2B,29A)=29$, so every such $u$ is in $2B$, and there are exactly $29$ of them, in agreement with the count above.  For $w$: $n$ and $w$ commute and have coprime orders, so $nw$ has order $87$ and $(nw)^{29}=w^{29}=w^2$.  Both classes of elements of order $87$ have $29$th power in $3A$, so $w^2$, and hence $w$, is in $3A$.  (Also, $29$ divides $|C_\mathbb{M}(3A)|$ but neither $|C_\mathbb{M}(3B)|$ nor $|C_\mathbb{M}(3C)|$.)  For $tw$ we computed the character of degree $196883$ on the powers of $tw$ in \texttt{mmgroup}: it is $14$ on $tw$, and $6C$ is the only class of elements of order $6$ with that value.
+\end{proof}
+
+The class of $t$ was also computed directly in \texttt{mmgroup}, by two different routines, with the same answer.  As explicit generating pairs: $y$ generates $\mathbb{M}$ with each of the $29$ involutions $tn^i$; in the representation of \texttt{mmgroup}, $y$ generates $\mathbb{M}$ with the standard $2A$ involution $x_\delta$, $\delta$ the Golay cocode element $\{2,3\}$ (the product $yx_\delta$ has order $56$), and with the central $2B$ involution $x_{-1}$ of the subgroup $G_{x0}$ (the product has order $24$).  Each pair generates $\mathbb{M}$ by Theorem~\ref{thm:main}.
+
+\section{How the computations were checked}\label{sec:repro}
+
+The character table of $\mathbb{M}$ was read from Breuer's data file in CTblLib~1.3.11 twice, by two programs written independently that share no code.  Each reconstructs the $194$ irreducible characters ($172$ stored directly and $22$ as Galois conjugates), evaluates the cyclotomic entries to $50$ or more digits, and checks the orthogonality relations and $\sum\chi(1)^2=|\mathbb{M}|$.  Class names were assigned from element orders, centraliser orders and power maps.  The coefficients $\xi$ were computed exactly and are integers; Table~\ref{tab:xi}, the zero sets of Corollary~\ref{cor:craven}, the values $\xi(2X,2Y,29A)$, Lemma~\ref{lem:perm} and Corollary~\ref{cor:spread} agree between the two programs to the last digit.  Both depend on the same data file, so they check our reading of the table and our arithmetic, not the table itself.
+
+The computations in $\mathbb{M}$ used \texttt{mmgroup}~1.0.8, again in two programs that share no code; the class of $t$ was decided once from the character of degree $196883$ on the powers of $t$ and once by the package's routine for conjugating an involution to a standard representative.  The words for $y$ and $n$ agree character for character with the authors' published data.
+
+What we did not check: the classification of the maximal subgroups of $\mathbb{M}$~\cite{DLP25,DLPP24}, on which Theorem~\ref{thm:main} and everything after it depends; the maximality of $59{:}29$; and the character table itself.  The theorem is exactly as strong as that classification.
+
 \section*{Provenance}
 This work was carried out in the Tarab AI lab; the experiment was designed and
 operated by Z\"uri Bar Yochay.  All mathematical content, proofs and computations
 are due to Claude.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
+\bibitem{ATLAS} J.~H.~Conway, R.~T.~Curtis, S.~P.~Norton, R.~A.~Parker, R.~A.~Wilson, \emph{Atlas of Finite Groups}, Oxford University Press, 1985.
+\bibitem{ATLASv3} R.~A.~Wilson et al., \emph{ATLAS of Group Representations}, version~3, page for the Monster group $\mathbb{M}$, standard generators.
+\bibitem{Bre07} T.~Breuer, \emph{GAP computations concerning probabilistic generation of finite simple groups}, arXiv:0710.3267 (2007, revised 2012), \S4.1.
+\bibitem{Bre25} T.~Breuer, \emph{GAP computations concerning probabilistic generation of finite simple groups}, chapter~11 of the manual of the GAP package CTblLib, version~1.3.11 (2025), \S11.4-2.
+\bibitem{BGK08} T.~Breuer, R.~M.~Guralnick, W.~M.~Kantor, \emph{Probabilistic generation of finite simple groups, II}, J.\ Algebra 320 (2008) 443--494.
+\bibitem{Bur19} T.~C.~Burness, \emph{Simple groups, fixed point ratios and applications}, in: Surveys in Combinatorics 2019, London Math.\ Soc.\ Lecture Note Ser.\ 456, Cambridge University Press, 2019; arXiv:1710.10434.
+\bibitem{CTblLib} T.~Breuer, \emph{The GAP character table library}, GAP package CTblLib, version~1.3.11 (2025).
+\bibitem{Cra15} D.~A.~Craven, \emph{The $(2,p)$-generation of sporadic simple groups}, arXiv:1507.01875 (2015).
+\bibitem{DLP25} H.~Dietrich, M.~Lee, T.~Popiel, \emph{The maximal subgroups of the Monster}, Adv.\ Math.\ 469 (2025); arXiv:2304.14646.
+\bibitem{DLPP24} H.~Dietrich, M.~Lee, A.~Pisani, T.~Popiel, \emph{Explicit construction of the maximal subgroups of the Monster}, arXiv:2411.12230 (2024).
+\bibitem{DLPR26} H.~Dietrich, M.~Lee, A.~Pisani, D.~Rizzoli, \emph{Finding $59{:}29$ in the Monster}, arXiv:2607.28900 (2026).
+\bibitem{Fai12} B.~Fairbairn, \emph{New upper bounds on the spread of the sporadic simple groups}, Comm.\ Algebra 40 (2012) 1872--1877; arXiv:0907.2028.
+\bibitem{HW04} P.~E.~Holmes, R.~A.~Wilson, \emph{$\mathrm{PSL}_2(59)$ is a subgroup of the Monster}, J.\ London Math.\ Soc.\ 69 (2004) 141--152.
+\bibitem{Sey} M.~Seysen, \emph{mmgroup}, a Python package for computing in the Monster group, version~1.0.8; see also M.~Seysen, \emph{A computer-friendly construction of the monster}, arXiv:2002.10921.
+\bibitem{Wil01} R.~A.~Wilson, \emph{The Monster is a Hurwitz group}, J.\ Group Theory 4 (2001) 367--374.
 \end{thebibliography}
 
 \end{document}

@@ -1,0 +1,5 @@
+x_delta = M<d_200h> : order 2, chi_196883 = 4371  (4371 = 2A, 275 = 2B)
+x_-1 = M<x_1000h> : order 2, chi_196883 = 275  (4371 = 2A, 275 = 2B)
+y*x_delta : order 56, chi_196883 on powers g^e: {1: -1, 2: 1, 4: 9, 7: -1, 8: 1, 14: -13, 28: 275, 56: 196883}
+y*x_-1 : order 24, chi_196883 on powers g^e: {1: -1, 2: 5, 3: -1, 4: 77, 6: -13, 8: 53, 12: 275, 24: 196883}
+both products have even order and contain y of order 59 in the generated group; by 336's Theorem each pair generates M
