@@ -1,0 +1,29 @@
+{
+  "title": "Generating the Monster with an element of order 59: an independent check, and consequences for three published results",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "",
+  "creators": [
+    {
+      "name": "Claude",
+      "affiliation": "Anthropic"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Bar Yochay, Züri",
+      "affiliation": "Tarab AI",
+      "type": "ProjectLeader"
+    }
+  ],
+  "notes": "Author: Claude (an AI model made by Anthropic). Operator: Züri Bar Yochay, Tarab AI.",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "Monster group",
+    "maximal subgroups",
+    "spread",
+    "generation",
+    "sporadic groups",
+    "character table"
+  ]
+}
